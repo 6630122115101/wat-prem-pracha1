@@ -1,25 +1,6 @@
-# V5 — ผลทดสอบการเผยแพร่
+# V7 local verification
 
-ทดสอบฟังก์ชันจาก app.js จริงใน Node.js ด้วยฐานข้อมูลและ Supabase API จำลองในหน่วยความจำ ไม่ใช่ผลทดสอบกับ Supabase จริง ใช้ข้อมูล QA เฉพาะในตัวทดสอบ ไม่ได้เพิ่มลงในเว็บไซต์หรือฐานข้อมูล
-
-| กรณี | ผล |
-|---|---|
-| ศาลาเดิมที่เปิดใช้งานแสดงได้แม้เคยติด review flag | ผ่าน |
-| แก้ศาลาและบันทึกโดยไม่มี checkbox ยืนยันซ้ำหรือกรองคำ | ผ่าน |
-| ปิดและเปิดศาลาใหม่ | ผ่าน |
-| หน้าจองแสดงเฉพาะศาลาที่เปิดใช้งาน | ผ่าน |
-| หน้ากำหนดการดูทุกวันและแสดงงานศพที่ยังไม่มีพิธี | ผ่าน |
-| กรองวันที่ ชื่อ และเปิดรายละเอียดงานศพ | ผ่าน |
-| เปิด/ปิดเผยแพร่กำหนดการรายพิธี | ผ่าน |
-| ปิดเผยแพร่งานศพแล้วพิธีที่เกี่ยวข้องหายจากหน้าสาธารณะ | ผ่าน |
-| เปิดเผยแพร่บริการและข่าวจาก Admin | ผ่าน |
-| จอดิจิทัลแสดงเฉพาะพิธีวันนี้และหน้าจอที่เปิดใช้งาน | ผ่าน |
-| หน้าตรวจสอบการเผยแพร่เปรียบเทียบรายการ | ผ่าน |
-| Public client ไม่อ่านตารางคำขอ ข้อมูลเจ้าภาพ ค่าใช้จ่ายหรือการรับเงินโดยตรง และไม่เลือก booking_id ของงานศพ | ผ่าน |
-| สมาชิกไม่มีสิทธิ์เรียกฟังก์ชันบันทึกข้อมูลของเจ้าหน้าที่ | ผ่าน |
-
-รวม 13/13 กรณีผ่าน และตรวจ syntax ของ JavaScript ด้วย Node.js แล้ว
-
-ตัวทดสอบ `test_publication_v5.cjs` รันได้ด้วย Node.js 22: `node setup/test_publication_v5.cjs` จาก root โครงการ ไม่ต้องติดตั้ง Node.js เพื่อเผยแพร่เว็บไซต์บน Netlify
-
-ข้อจำกัด: ยังไม่ได้ทดสอบ SQL migration หรือ RLS บน PostgreSQL/Supabase จริง ไม่ได้ทดสอบ Netlify จริง และไม่ได้ทำ browser end-to-end test ทุกหน้าของ V5 การจำลอง API ไม่สามารถยืนยันความปลอดภัยของฐานข้อมูลจริงได้ ต้องทดสอบสิทธิ์ anon/member/admin และตรวจข้อมูลก่อนเปิดสาธารณะ
+- `node --check public/assets/app.js` and `node --check public/assets/chat-v7.js` passed.
+- `node setup/test_chat_v7.cjs`: 12 tests passed with mocked API and DOM (package display, escaping, guest login resume, publication, price validation, role-specific chat, Realtime event callback, draft preservation and legacy payment route).
+- `node setup/test_booking_v51.cjs`: 19 regression tests passed using mocked API (publication, schedule, privacy, booking ranges).
+- SQL reviewed statically; no PostgreSQL/Supabase server credentials or live instance were available. SQL, real database RLS and actual Realtime WebSocket behavior must be verified after deployment. The mocked data and RLS behavior do not establish live security or availability.
