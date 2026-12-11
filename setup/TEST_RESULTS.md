@@ -1,6 +1,10 @@
-# V8 — ผลการทดสอบ
-- Node syntax check: app.js, content.js, contact-v8.js, packages-v8.js ผ่าน
-- Mock API / VM: `node setup/test_v8.cjs` ผ่าน 27 กรณี รวม 19 กรณีเดิม และ 8 กรณี V8 (ติดต่อทุกหน้า, route เดิม, login staff-only, ปฏิเสธ action เก่า, แพ็กเกจ, รายงาน, แก้ข้อมูลติดต่อ, บันทึกจอง staff)
-- Chromium/Playwright แบบ inline fixture + mock API: ผ่าน 5 routes ทั้ง viewport 1440px และ 390px, ตรวจ href, ไม่พบ JS error และไม่ล้นแนวนอน การเข้าถึง localhost ถูกจำกัดในสภาพแวดล้อม จึงใช้ inline fixture แทน ไม่ใช่การ deploy หรือโหลด CDN จริง
-- SQL 09 ตรวจทานกับ SQL 01–08 เดิม แต่ไม่ได้ execute ใน Supabase/PostgreSQL จริง ต้องสำรองฐานข้อมูลและทดสอบก่อนเผยแพร่
-- LINE ID/เบอร์โทรจากผู้ใช้โดยตรง ยังไม่ได้ยืนยันบัญชีปลายทางหรือโทรจริง ลิงก์ที่สร้างจาก ID เป็นค่าเริ่มต้นและแก้เป็นลิงก์เพิ่มเพื่อนจริงได้
+# V9 verification
+- JS syntax: `node --check` for all public JS.
+- Chromium Playwright using inline HTML/CSS/JS and mock Supabase API: 96 route checks passed (1440px and 390px; un-migrated, migrated anonymous, migrated staff). No uncaught JS errors or horizontal document overflow in tested routes; confirmed packages shown only in migrated fixture; sample records hidden from public; archived booking, funeral, ceremony excluded from daily admin and retained in internal archive; correct tel links; mobile admin navigation opens. Fixtures only, not real rates or site data.
+- Inline fixture was used because browser sandbox blocks HTTP navigation to the local test server. Static SVG resources in screenshots were inlined from the actual files. This is not a live Cloudflare deployment test.
+- SQL migration reviewed against included V8 schema and prior migrations. No live PostgreSQL/Supabase server available here, therefore migration execution, RLS, upload, CRUD and concurrent exclusion enforcement must be tested on the real database or a staging copy before public launch. Back up first.
+
+# V9.1 illustration restoration
+- Focused Chromium fixture checks: 10/10 routes (home, services, halls, gallery, about; desktop before migration, mobile after migration). All 24 bundled WebP files decoded in the gallery, photo dialog opened/closed, hero illustration and package samples present; no horizontal overflow or uncaught JS errors in these checks. Actual image bytes were inlined because browser sandbox blocks local HTTP navigation.
+- Full V9.1 route suite did not complete within the execution time limit; the previous 96 checks above refer to V9, not V9.1. Live Cloudflare/Supabase not tested.
+- SQL 09/10 unchanged. No additional SQL needed for V9.1 after V9 installation.
