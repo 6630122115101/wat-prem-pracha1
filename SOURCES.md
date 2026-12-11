@@ -17,3 +17,20 @@
 ## ภาพประกอบ V3
 
 ภาพ 24 รูปจาก ZIP `New folder (2).zip` ที่ผู้ใช้ส่งมา รายการไฟล์ต้นฉบับและไฟล์ WebP อยู่ใน `setup/PHOTO_INVENTORY.md` ภาพประกอบไม่ใช่หลักฐานยืนยันว่าทุกสถานที่หรือสินค้าเป็นของวัดเปรมประชา ไม่ได้ลบเครื่องหมายการค้าหรือดัดแปลงเนื้อหาภาพ ผู้ดูแลต้องตรวจสอบสิทธิ์เผยแพร่และความถูกต้องของสถานที่ก่อนเปิดบริการสาธารณะ
+
+## ราคาอ้างอิง V6 (ตรวจสอบ 11 ธันวาคม 2569)
+
+ราคาเหล่านี้มาจากข้อมูลที่ผู้ให้บริการ/เว็บไซต์เปรียบเทียบเผยแพร่ ไม่ใช่อัตราของวัดเปรมประชา และไม่ใช่รายการเรียกเก็บเงินจริงของระบบ
+
+- Aorest — https://aorest.com/ดอกไม้งานศพ/ : ดอกไม้หน้าหีบและหน้าเมรุเริ่ม 5,000 บาท พวงหรีดเริ่ม 1,300 บาท
+- บุญกุศล — https://www.boonguson.com/service-3-1 : หีบศพแบบเรียบ 1,500–2,500 บาท ลายนูนทอง 2,500–4,500 บาท ลายมุกเริ่ม 4,500 บาท
+- เติมบุญ พื้นที่ปทุมธานี — https://www.leedtermboon.com/พื้นที่จัดส่ง/ปทุมธานี : ดอกไม้หน้าศพ 7 กอ รหัส LTB-Funeral02 6,500 บาท
+- Funeral Plans — https://funeral-plans.in.th/วัดมกุฏกษัตริยาราม/ : ค่าใช้ศาลาวัดมกุฏกษัตริยาราม 4,000–5,000 บาทต่อวัน (วัดอื่น)
+- Funeral Plans — https://funeral-plans.in.th/wat_that_thong/ : ค่าฌาปนกิจส่วนเชื้อเพลิง 4,000 บาท (วัดธาตุทอง ไม่ใช่วัดเปรมประชา)
+
+ไม่มีการคัดลอกภาพสินค้าจากแหล่งราคาเหล่านี้; ภาพประกอบยังเป็นภาพเดิมที่ผู้ใช้ส่งมา ไม่ยืนยันว่าตรงกับรุ่นสินค้าที่อ้างราคา
+
+## V7 package examples and chat
+
+- https://suriya6.com/Blog/funeral-expenses/ — market budget estimates: 35,000–50,000 baht (simple, 3 nights), 60,000–100,000 baht (medium, 3–5 nights), 120,000 baht or more (large, 5–7 nights). Checked 11 Dec 2026. Package inclusions/extras in V7 are proposed discussion checklists, not the source's contractual package or confirmed Wat Prem Pracha services.
+- https://supabase.com/docs/guides/realtime/postgres-changes — authenticated Postgres Changes subscriptions, publication, and RLS behavior. V7 uses INSERT/UPDATE subscriptions and periodic refresh fallback; no DELETE subscriptions.
