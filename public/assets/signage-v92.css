@@ -1,0 +1,61 @@
+/* V9.2 | Quiet, high-contrast temple information display. Scoped to #signage. */
+.sign-v92{--sg-gold:#ddc38a;--sg-muted:#c3b7a0;--sg-white:#fff8eb;--sg-border:rgba(220,194,138,.25);position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:clamp(18px,2.7vw,58px) clamp(18px,3.6vw,76px) clamp(12px,1.4vw,26px);background:radial-gradient(ellipse at 8% 0%,#393022 0%,transparent 48%),radial-gradient(ellipse at 95% 100%,#2d261b 0%,transparent 52%),#181613;color:var(--sg-white);font-family:'Leelawadee UI','Noto Looped Thai','Noto Sans Thai',Tahoma,system-ui,sans-serif;gap:clamp(12px,2vh,26px);line-height:1.4}
+.sign-v92:before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#8e7041,#e3c98b 45%,#8e7041);z-index:-1}
+.sign-v92 .sign-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:24px;padding:0 0 clamp(14px,2vh,25px);border-bottom:1px solid var(--sg-border)}
+.sign-v92 .sign-brand{display:flex;align-items:center;gap:clamp(12px,1.6vw,32px);min-width:0}
+.sign-v92 .sign-emblem{width:clamp(62px,6.7vw,132px);aspect-ratio:1;flex:none;display:grid;place-items:center;border:1px solid #9b8151;border-radius:50%;background:#241f18;color:var(--sg-gold)}
+.sign-v92 .sign-emblem svg{width:74%;height:74%}
+.sign-v92 .sign-head .eyebrow{font-size:clamp(10px,1vw,19px);letter-spacing:.22em;font-weight:600;color:var(--sg-gold);margin:0 0 4px}
+.sign-v92 .sign-head h1{font-size:clamp(28px,3.35vw,68px);font-weight:650;line-height:1.25;color:var(--sg-white);margin:0;overflow-wrap:anywhere}
+.sign-v92 .sign-head .sign-brand-sub{font-size:clamp(13px,1.25vw,24px);color:var(--sg-muted);margin:5px 0 0}
+.sign-v92 .sign-date{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;color:var(--sg-muted);font-size:clamp(13px,1.28vw,24px);white-space:nowrap;text-align:right}
+.sign-v92 .sign-clock-label{font-size:clamp(10px,1vw,16px);letter-spacing:.08em;color:var(--sg-gold)}
+.sign-v92 #sign-clock{font-family:system-ui,sans-serif;font-size:clamp(32px,4.4vw,90px);line-height:1.05;color:var(--sg-white);font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:.025em}
+.sign-v92 .sign-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;min-width:0}
+.sign-v92 .sign-kicker{font-size:clamp(11px,1vw,17px);font-weight:600;letter-spacing:.08em;color:var(--sg-gold);display:block;margin-bottom:4px}
+.sign-v92 .sign-section-head h2{font-size:clamp(24px,2.55vw,50px);color:var(--sg-white);line-height:1.25;margin:0;overflow-wrap:anywhere;font-weight:600}
+.sign-v92 .sign-total{display:flex;align-items:baseline;gap:8px;flex:none;border:1px solid var(--sg-border);background:#29241c;border-radius:5px;padding:7px 15px;font-size:clamp(20px,2vw,36px);font-weight:600;color:var(--sg-gold);font-variant-numeric:tabular-nums}
+.sign-v92 .sign-total span{font-size:clamp(12px,1.1vw,19px);font-weight:400;color:var(--sg-muted)}
+.sign-v92 .sign-main{min-height:0;flex:1;display:flex;align-items:stretch;padding:0}
+.sign-v92 .sign-page{display:grid;width:100%;gap:clamp(10px,1.5vh,20px);grid-auto-rows:minmax(0,1fr);align-content:stretch}
+.sign-v92 .sign-page[hidden]{display:none!important}
+.sign-v92 .sign-event{min-width:0;min-height:0;display:grid;grid-template-columns:minmax(70px,10vh) minmax(0,1fr) minmax(160px,23%);align-items:center;gap:clamp(14px,2.5vw,48px);padding:clamp(12px,1.7vh,26px) clamp(16px,2.1vw,42px);background:linear-gradient(110deg,#322a20,#25211b 72%);border:1px solid var(--sg-border);border-left:3px solid #b79859;border-radius:12px;box-shadow:0 9px 28px #0002}
+.sign-v92 .sign-photo{position:relative;width:100%;aspect-ratio:4/5;max-height:14vh;border:1px solid #9b8151;border-radius:7px;background:radial-gradient(ellipse,#423725,#27221b);overflow:hidden;display:grid;place-items:center}
+.sign-v92 .sign-photo .sign-portrait{position:absolute;inset:0;width:100%;height:100%;max-height:none;border:0;border-radius:0;background:transparent;object-fit:contain;display:grid;place-items:center;color:var(--sg-gold)}
+.sign-v92 .sign-photo .sign-portrait svg{width:60%;max-width:86px;height:auto;opacity:.85}
+.sign-v92 .sign-photo .sign-actual-photo{display:block;object-fit:contain;background:#241e16}
+.sign-v92 .sign-photo .sign-actual-photo[hidden]{display:none!important}
+.sign-v92 .sign-info{min-width:0;overflow-wrap:anywhere;line-height:1.3}
+.sign-v92 .sign-event-label{display:block;color:var(--sg-muted);font-size:clamp(12px,1vw,18px);font-weight:400}
+.sign-v92 .sign-info h2{font-size:clamp(24px,3.1vh,54px);line-height:1.32;color:var(--sg-white);font-weight:650;margin:3px 0 7px;overflow-wrap:anywhere}
+.sign-v92 .sign-info .sign-ceremony{color:var(--sg-gold);font-weight:550;font-size:clamp(18px,2.4vh,34px);margin:0 0 3px}
+.sign-v92 .sign-info .sign-place{display:flex;align-items:center;gap:7px;color:var(--sg-muted);font-size:clamp(15px,1.95vh,26px)}
+.sign-v92 .sign-place svg{width:1.1em;height:1.1em;flex:none}
+.sign-v92 .sign-time-block{display:flex;flex-direction:column;justify-content:center;align-items:center;align-self:stretch;padding-left:clamp(12px,2vw,34px);border-left:1px solid var(--sg-border);color:var(--sg-gold);white-space:nowrap}
+.sign-v92 .sign-time-block>span{font-size:clamp(12px,1.8vh,23px);color:var(--sg-muted);margin-bottom:3px}
+.sign-v92 .sign-time-block strong{font-size:clamp(32px,5.5vh,90px);line-height:1.1;letter-spacing:-.025em;font-variant-numeric:tabular-nums;font-family:system-ui,sans-serif;font-weight:650;color:var(--sg-gold)}
+.sign-v92 .sign-time-block small{font-size:.38em;font-weight:400;color:var(--sg-gold);font-family:inherit;letter-spacing:0}
+/* Single schedule: let the memorial and time fill the screen instead of a tiny row. */
+.sign-v92 .sign-count-1 .sign-event{grid-template-columns:minmax(110px,20%) minmax(0,1fr) minmax(185px,25%);padding:clamp(22px,3.5vw,70px);gap:clamp(20px,3vw,55px)}
+.sign-v92 .sign-count-1 .sign-photo{max-height:38vh}
+.sign-v92 .sign-count-1 .sign-photo .sign-portrait svg{max-width:155px}
+.sign-v92 .sign-count-1 .sign-info h2{font-size:clamp(32px,4.3vw,76px);margin:10px 0 16px}
+.sign-v92 .sign-count-1 .sign-event-label{font-size:clamp(15px,1.5vw,26px)}
+.sign-v92 .sign-count-1 .sign-info .sign-ceremony{font-size:clamp(22px,2.4vw,42px);margin-bottom:8px}
+.sign-v92 .sign-count-1 .sign-info .sign-place{font-size:clamp(18px,1.7vw,32px)}
+.sign-v92 .sign-count-1 .sign-time-block strong{font-size:clamp(42px,5.3vw,104px)}
+.sign-v92 .sign-count-1 .sign-time-block>span{font-size:clamp(15px,1.5vw,26px);margin-bottom:10px}
+.sign-v92 .sign-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:240px;border:1px solid var(--sg-border);border-radius:12px;background:#25211a;padding:30px;color:var(--sg-muted)}
+.sign-v92 .sign-empty svg{width:clamp(70px,10vw,150px);color:var(--sg-gold);margin-bottom:15px}
+.sign-v92 .sign-empty h2{font-size:clamp(21px,2.6vw,44px);color:var(--sg-white);font-weight:550;margin:0;text-align:center}
+.sign-v92 .sign-empty p{font-size:clamp(15px,1.3vw,24px);margin:12px 0 0}
+.sign-v92 .sign-footer{border-top:1px solid var(--sg-border);padding:clamp(10px,1.5vh,18px) 0 0;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--sg-muted);font-size:clamp(13px,1.25vw,23px);flex-wrap:wrap}
+.sign-v92 .sign-condolence{display:flex;align-items:center;gap:12px;color:var(--sg-gold)}
+.sign-v92 .sign-condolence svg{width:32px;height:32px;flex:none}
+.sign-v92 .sign-meta{display:flex;align-items:center;gap:18px;font-size:clamp(11px,.95vw,16px)}
+.sign-v92 .sign-pagination{border:1px solid var(--sg-border);padding:4px 12px;border-radius:5px;color:var(--sg-gold);font-variant-numeric:tabular-nums}
+.sign-v92 .sign-controls{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin-top:-6px}
+.sign-v92 .sign-controls button,.sign-v92 .sign-controls a{background:transparent;color:var(--sg-muted);border:1px solid var(--sg-border);border-radius:5px;font-size:13px;font-weight:500;padding:6px 12px;min-height:0;line-height:1.5;box-shadow:none}
+.sign-v92 .sign-controls button:hover,.sign-v92 .sign-controls a:hover{color:var(--sg-white);background:#3e3325;border-color:var(--sg-gold)}
+@media(min-width:801px) and (max-height:850px){.sign-v92{gap:10px;padding:16px 3vw 10px}.sign-v92 .sign-head{padding-bottom:10px}.sign-v92 .sign-head h1{font-size:clamp(25px,4.7vh,46px)}.sign-v92 .sign-emblem{width:65px}.sign-v92 #sign-clock{font-size:clamp(32px,7vh,56px)}.sign-v92 .sign-head .sign-brand-sub{font-size:14px}.sign-v92 .sign-section-head h2{font-size:clamp(23px,4.4vh,38px)}.sign-v92 .sign-event{padding:8px 2vw;gap:2vw}.sign-v92 .sign-info h2{margin:2px 0;font-size:clamp(20px,3.4vh,34px)}.sign-v92 .sign-info .sign-ceremony{font-size:clamp(16px,2.6vh,26px)}.sign-v92 .sign-info .sign-place{font-size:clamp(14px,2.2vh,22px)}.sign-v92 .sign-event-label{font-size:11px}.sign-v92 .sign-count-1 .sign-event{padding:22px 3vw}.sign-v92 .sign-footer{padding-top:7px}.sign-v92 .sign-controls{margin-top:0}}
+@media(max-width:800px){.sign-v92{padding:18px 15px 14px;gap:16px}.sign-v92 .sign-head{flex-wrap:wrap;gap:14px}.sign-v92 .sign-brand{gap:10px}.sign-v92 .sign-emblem{width:52px}.sign-v92 .sign-head h1{font-size:28px}.sign-v92 .sign-date{width:100%;align-items:flex-start;border-top:1px solid var(--sg-border);padding-top:10px;display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:3px 8px}.sign-v92 .sign-clock-label{grid-column:1/-1}.sign-v92 #sign-clock{font-size:32px}.sign-v92 .sign-date #sign-today{font-size:13px;white-space:normal;text-align:right}.sign-v92 .sign-section-head h2{font-size:23px}.sign-v92 .sign-total{padding:5px 9px}.sign-v92 .sign-page{grid-auto-rows:auto;align-content:start}.sign-v92 .sign-event,.sign-v92 .sign-count-1 .sign-event{grid-template-columns:75px minmax(0,1fr);gap:12px;padding:14px}.sign-v92 .sign-photo,.sign-v92 .sign-count-1 .sign-photo{max-height:none;align-self:start}.sign-v92 .sign-info h2,.sign-v92 .sign-count-1 .sign-info h2{font-size:24px;margin:4px 0 8px}.sign-v92 .sign-info .sign-ceremony,.sign-v92 .sign-count-1 .sign-info .sign-ceremony{font-size:18px;margin-bottom:5px}.sign-v92 .sign-info .sign-place,.sign-v92 .sign-count-1 .sign-info .sign-place{font-size:15px}.sign-v92 .sign-time-block,.sign-v92 .sign-count-1 .sign-time-block{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:baseline;gap:8px;border-left:0;border-top:1px solid var(--sg-border);padding:12px 0 0}.sign-v92 .sign-time-block>span,.sign-v92 .sign-count-1 .sign-time-block>span{font-size:14px;margin:0}.sign-v92 .sign-time-block strong,.sign-v92 .sign-count-1 .sign-time-block strong{font-size:34px}.sign-v92 .sign-footer{font-size:14px}.sign-v92 .sign-meta{width:100%;justify-content:space-between}.sign-v92 .sign-controls{justify-content:flex-start;margin-top:0}.sign-v92 .sign-empty{min-height:240px}}
