@@ -8,3 +8,18 @@
 - Focused Chromium fixture checks: 10/10 routes (home, services, halls, gallery, about; desktop before migration, mobile after migration). All 24 bundled WebP files decoded in the gallery, photo dialog opened/closed, hero illustration and package samples present; no horizontal overflow or uncaught JS errors in these checks. Actual image bytes were inlined because browser sandbox blocks local HTTP navigation.
 - Full V9.1 route suite did not complete within the execution time limit; the previous 96 checks above refer to V9, not V9.1. Live Cloudflare/Supabase not tested.
 - SQL 09/10 unchanged. No additional SQL needed for V9.1 after V9 installation.
+
+## V9.2 signage checks (Chromium, mock API)
+
+PASS 1920x1080 count=1 production_ready=True
+PASS 1440x900 count=3 production_ready=True
+PASS 1280x720 count=3 production_ready=True
+PASS 1728x744 count=1 production_ready=True
+PASS 390x844 count=1 production_ready=True
+PASS 390x844 count=3 production_ready=True
+PASS 1440x900 count=0 production_ready=True
+PASS 1440x900 count=1 production_ready=False
+PASS 1440x900 count=4 production_ready=True
+PASS 1440x900 count=2 production_ready=True
+
+Includes visible page rotation, unpublished record exclusion, empty and not-ready states, refresh and back-home navigation. Desktop viewports fit height and width for tested records; mobile supports vertical scrolling. No live database or Cloudflare deployment tested.
