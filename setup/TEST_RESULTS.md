@@ -1,3 +1,10 @@
+# V9.3 test results
+
+- `node --check` passed for app.js, packages-v8.js, production-v9.js.
+- `test_browser_v93.py` passed 38 route checks with mocked API in Chromium, 1440px and 390px. Checks include public reference/confirmed labels, market price, source link, services, news, archive isolation, gallery count, facility overview, generic ceremony planning, staff catalog totals and no horizontal overflow.
+- SQL migration was reviewed against existing V9 schema but was not executed on live Supabase or a local PostgreSQL server. Database grants/policies and live publication must be verified after installation.
+- Earlier test results below apply to prior versions only.
+
 # V9 verification
 - JS syntax: `node --check` for all public JS.
 - Chromium Playwright using inline HTML/CSS/JS and mock Supabase API: 96 route checks passed (1440px and 390px; un-migrated, migrated anonymous, migrated staff). No uncaught JS errors or horizontal document overflow in tested routes; confirmed packages shown only in migrated fixture; sample records hidden from public; archived booking, funeral, ceremony excluded from daily admin and retained in internal archive; correct tel links; mobile admin navigation opens. Fixtures only, not real rates or site data.

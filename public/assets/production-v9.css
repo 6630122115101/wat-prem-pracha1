@@ -9,3 +9,6 @@ body{background:var(--v9-paper);color:var(--v9-ink)}
 
 /* V9.1 illustration labels */
 .v91-hero-caption{position:absolute;bottom:8px;right:20px;z-index:2;background:#211d18da;color:#fff8e9;font-size:.75rem;padding:4px 10px;border-radius:4px}.v91-photo-note{font-size:.9rem;line-height:1.8;color:#6b6254;margin:10px 0 18px}.v91-about-caption{font-size:.78rem;color:#5c5345;background:#f7f2e7;margin:0;padding:8px 12px}.v9-about-visual .photo-open{display:block}.gallery-tile figcaption{overflow-wrap:anywhere}@media(max-width:480px){.v91-hero-caption{right:10px;bottom:5px;font-size:.68rem}}
+
+/* V9.3: clearly distinguished budget guidance and public facility overview */
+.v93-package-type{display:block;font-size:.83rem;font-weight:600;color:#6d572d;margin:.25rem 0 .5rem;line-height:1.5}.v93-reference{border-left:3px solid #b49a65;padding:.65rem .8rem;background:#f9f5ed;color:#514839!important}.v93-facility{margin:1.5rem 0}.v93-facility .v9-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:650px){.v93-facility .v9-choice-grid{grid-template-columns:1fr}}
