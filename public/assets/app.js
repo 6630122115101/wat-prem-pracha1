@@ -169,9 +169,30 @@ async function publicPage(page,q){
 async function bookingPage(q){
  let start=q.get('from')||dateNow(),end=q.get('to')||start,chosen=q.get('hall')||'';
  let halls=await hallList(),valid=dateRange(start,end);
- let busy=valid?result(await pub.rpc('hall_availability',{p_start:start,p_end:end})):[],reserved=new Set((busy||[]).map(x=>x.hall_id));
- let available=halls.filter(h=>!reserved.has(h.id));
- let info=heading('จองศาลาออนไลน์','ตรวจสอบสถานที่ว่างและส่งคำขอให้เจ้าหน้าที่พิจารณา')+panel('ตรวจสอบศาลาว่าง',form('availability',field('วันเริ่มใช้ศาลา','from',start,'date',true,`min="${dateNow()}"`)+field('วันสิ้นสุด','to',end,'date',true,`min="${dateNow()}"`),'ตรวจสอบ')+(valid?(halls.length?table(['ศาลา','ความจุ','สถานะ'],halls.map(h=>[esc(h.name),esc(h.capacity||'–'),reserved.has(h.id)?'ไม่ว่าง':'ว่าง'])):empty('ยังไม่มีศาลาที่เปิดให้จอง กรุณาติดต่อเจ้าหน้าที่')):empty('กรุณาเลือกช่วงวันที่ให้ถูกต้อง')));
+ let busy=valid?(result(await pub.rpc('hall_availability',{p_start:start,p_end:end}))||[]):[];
+ // The existing RPC returns only approved reservations and their full date ranges.
+ // Match only already-public funeral records to the exact hall and booking dates.
+ // The database enforces a unique approved booking for each hall/date range.
+ let publicNames=new Map(),namesUnavailable=false;
+ const rangeKey=(hall,from,to)=>JSON.stringify([hall,from,to]);
+ if(busy.length){
+  try{
+   const funerals=await rows(pub,'funerals','hall_id,start_date,end_date,name,published,status',x=>x.lte('start_date',end).gte('end_date',start));
+   for(const f of funerals){if(publicFuneral(f)&&f.name)publicNames.set(rangeKey(f.hall_id,f.start_date,f.end_date),f.name)}
+  }catch(e){namesUnavailable=true;console.warn('Public booking names unavailable:',e.code||e.message)}
+ }
+ const byHall=new Map();
+ for(const r of busy){if(!byHall.has(r.hall_id))byHall.set(r.hall_id,[]);byHall.get(r.hall_id).push(r)}
+ for(const records of byHall.values())records.sort((a,b)=>a.reserved_from.localeCompare(b.reserved_from)||a.reserved_to.localeCompare(b.reserved_to));
+ let available=halls.filter(h=>!byHall.has(h.id));
+ const calendarRows=halls.flatMap(h=>{
+  const reservations=byHall.get(h.id)||[],base=[esc(h.name),esc(h.capacity||'–')];
+  if(!reservations.length)return [[...base,'<span class="pub-state live">ว่าง</span>','–','–']];
+  return reservations.map(r=>[...base,'<span class="pub-state waiting">ไม่ว่าง · จองแล้ว</span>',esc(publicNames.get(rangeKey(r.hall_id,r.reserved_from,r.reserved_to))||(namesUnavailable?'ไม่สามารถโหลดชื่อได้':'ยังไม่เผยแพร่ชื่อผู้วายชนม์')),esc(th(r.reserved_from)+(r.reserved_from===r.reserved_to?'':' – '+th(r.reserved_to)))]);
+ });
+ const today=dateNow(),next30=new Date(Date.parse(today+'T00:00:00Z')+29*86400000).toISOString().slice(0,10);
+ const rangeNote=valid?`<p class="muted">ช่วงที่ตรวจสอบ: ${esc(th(start))} – ${esc(th(end))} · ศาลาว่างตลอดช่วง ${esc(available.length)} จาก ${esc(halls.length)} ศาลา</p>`:'';
+ let info=heading('จองศาลาออนไลน์','ตรวจสอบสถานที่ว่างและส่งคำขอให้เจ้าหน้าที่พิจารณา')+panel('ตรวจสอบศาลาว่าง',form('availability',field('วันเริ่มใช้ศาลา','from',start,'date',true,`min="${dateNow()}"`)+field('วันสิ้นสุด','to',end,'date',true,`min="${dateNow()}"`),'ตรวจสอบ')+`<div class="button-row">${link(param('booking',{from:today,to:next30,hall:chosen}),'ดูการจอง 30 วันข้างหน้า','btn secondary small')}${link(param('booking',{from:today,to:today,hall:chosen}),'ดูวันนี้','btn secondary small')}</div>`+rangeNote+(valid?(halls.length?table(['ศาลา','ความจุ (คน)','สถานะ','ผู้วายชนม์ที่เผยแพร่','ช่วงวันที่จอง'],calendarRows):empty('ยังไม่มีศาลาที่เปิดให้จอง กรุณาติดต่อเจ้าหน้าที่')):empty('กรุณาเลือกช่วงวันที่ให้ถูกต้อง'))+`<p class="muted">แสดงเฉพาะการจองที่อนุมัติแล้วและทับซ้อนกับช่วงวันที่เลือก โดยแสดงวันเริ่มและวันสิ้นสุดของการจองจริง ชื่อผู้วายชนม์แสดงเฉพาะงานที่เปิดเผยแพร่ ไม่แสดงข้อมูลส่วนตัวของผู้จอง</p>`+(namesUnavailable?'<p class="muted">ขณะนี้โหลดชื่อผู้วายชนม์ไม่ได้ แต่ยังแสดงช่วงวันที่จองที่ตรวจสอบแล้วได้</p>':''));
  if(!user)return info+panel('ส่งคำขอจองศาลา',`<p>กรุณาเข้าสู่ระบบเพื่อส่งคำขอและติดตามผลการพิจารณา</p>${link('login','เข้าสู่ระบบ','btn')} ${link('register','สมัครสมาชิก','btn secondary')}`);
  let p=(await rows(db,'profiles','*',x=>x.eq('id',user.id)))[0];
  return info+panel('รายละเอียดคำขอ',available.length&&valid?form('booking',sel('ศาลา','hall_id',hallOptions(available),chosen)+field('วันเริ่มใช้ศาลา','start_date',start,'date',true,`min="${dateNow()}"`)+field('วันสิ้นสุด','end_date',end,'date',true,`min="${dateNow()}"`)+field('ชื่อ–นามสกุลผู้วายชนม์','deceased_name','','text',true,'maxlength="150"')+field('ชื่อผู้ติดต่อ','contact_name',p?.full_name||user.user_metadata?.full_name||'','text',true,'maxlength="150"')+field('โทรศัพท์ติดต่อ','phone',p?.phone||'','tel',true,'maxlength="30"')+area('รายละเอียดเพิ่มเติม','note')+check('รับทราบว่าข้อมูลผู้ติดต่อจะใช้เพื่อพิจารณาคำขอและติดต่อประสานงาน การส่งคำขอยังไม่ถือเป็นการยืนยันการจอง','consent',false,true),'ส่งคำขอจอง'):empty('ไม่พบศาลาว่างในช่วงวันที่เลือก กรุณาเปลี่ยนช่วงวันที่'));
